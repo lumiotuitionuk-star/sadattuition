@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loading</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:"DM Sans",sans-serif;
+
+    background:
+    radial-gradient(circle at 15% 20%,#7dd3fc55,transparent 35%),
+    radial-gradient(circle at 85% 70%,#a78bfa55,transparent 40%),
+    linear-gradient(135deg,#09090b,#111827,#0f172a);
+
+    background-size:200% 200%;
+
+    animation:bgMove 18s infinite ease;
+
+}
+
+
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+
+
+.glass{
+
+    width:320px;
+    height:300px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    gap:35px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:42px;
+
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.18),
+        rgba(255,255,255,.05)
+    );
+
+
+    border:
+    1px solid rgba(255,255,255,.22);
+
+
+    backdrop-filter:
+    blur(35px)
+    saturate(180%);
+
+
+    -webkit-backdrop-filter:
+    blur(35px)
+    saturate(180%);
+
+
+    box-shadow:
+
+    0 30px 100px rgba(0,0,0,.45),
+
+    inset 0 1px 2px rgba(255,255,255,.5),
+
+    inset 0 -20px 40px rgba(255,255,255,.05);
+
+
+
+    animation:intro .9s cubic-bezier(.2,.8,.2,1);
+
+
+    will-change:transform;
+
+
+}
+
+
+
+@keyframes intro{
+
+from{
+
+    opacity:0;
+
+    transform:
+    scale(.85)
+    translateY(30px);
+
+    filter:blur(10px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:
+    scale(1)
+    translateY(0);
+
+    filter:blur(0);
+
+}
+
+}
+
+
+
+/* glass reflection */
+
+.glass::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:200%;
+    height:80%;
+
+    top:-120%;
+    left:-50%;
+
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+    );
+
+
+    transform:rotate(25deg);
+
+
+    animation:shine 5s infinite;
+
+}
+
+
+
+@keyframes shine{
+
+0%,70%{
+
+    top:-120%;
+
+}
+
+
+100%{
+
+    top:130%;
+
+}
+
+}
+
+
+
+
+/* LOADER */
+
+.loader{
+
+    width:80px;
+    height:80px;
+
+    position:relative;
+
+    animation:rotate 1.7s linear infinite;
+
+}
+
+
+
+.loader span{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+}
+
+
+
+.loader span::before{
+
+    content:"";
+
+    position:absolute;
+
+
+    width:13px;
+    height:13px;
+
+
+    border-radius:50%;
+
+
+    background:white;
+
+
+    left:50%;
+    top:0;
+
+
+    transform:
+    translateX(-50%)
+    scale(.4);
+
+
+    opacity:.2;
+
+
+    animation:pulse 1.4s infinite ease-in-out;
+
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,.6);
+
+}
+
+
+
+
+.loader span:nth-child(1){transform:rotate(0deg)}
+.loader span:nth-child(2){transform:rotate(45deg)}
+.loader span:nth-child(3){transform:rotate(90deg)}
+.loader span:nth-child(4){transform:rotate(135deg)}
+.loader span:nth-child(5){transform:rotate(180deg)}
+.loader span:nth-child(6){transform:rotate(225deg)}
+.loader span:nth-child(7){transform:rotate(270deg)}
+.loader span:nth-child(8){transform:rotate(315deg)}
+
+
+
+.loader span:nth-child(1)::before{animation-delay:0s}
+.loader span:nth-child(2)::before{animation-delay:.1s}
+.loader span:nth-child(3)::before{animation-delay:.2s}
+.loader span:nth-child(4)::before{animation-delay:.3s}
+.loader span:nth-child(5)::before{animation-delay:.4s}
+.loader span:nth-child(6)::before{animation-delay:.5s}
+.loader span:nth-child(7)::before{animation-delay:.6s}
+.loader span:nth-child(8)::before{animation-delay:.7s}
+
+
+
+@keyframes pulse{
+
+0%,100%{
+
+opacity:.2;
+transform:
+translateX(-50%)
+scale(.4);
+
+}
+
+
+50%{
+
+opacity:1;
+transform:
+translateX(-50%)
+scale(1);
+
+}
+
+}
+
+
+
+@keyframes rotate{
+
+to{
+    transform:rotate(360deg);
+}
+
+}
+
+
+
+/* TEXT */
+
+.loading{
+
+    color:white;
+
+    font-size:25px;
+
+    font-weight:500;
+
+    letter-spacing:.01em;
+
+    text-shadow:
+    0 0 20px rgba(255,255,255,.25);
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="glass">
+
+    <div class="loader">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <div class="loading">
+        Loading...
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+const card = document.querySelector(".glass");
+
+let targetX = 0;
+let targetY = 0;
+
+let currentX = 0;
+let currentY = 0;
+
+document.addEventListener("mousemove", (e) => {
+
+    const rect = card.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const x = e.clientX - centerX;
+    const y = e.clientY - centerY;
+
+    targetX = Math.max(-12, Math.min(12, x / 25));
+    targetY = Math.max(-12, Math.min(12, y / 25));
+
+});
+
+function animateCard() {
+
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+
+    card.style.transform = `
+        translate3d(${currentX}px, ${currentY}px, 0)
+        scale(1.035)
+        rotateX(${-currentY / 2}deg)
+        rotateY(${currentX / 2}deg)
+    `;
+
+    requestAnimationFrame(animateCard);
+
+}
+
+animateCard();
+
+document.addEventListener("mouseleave", () => {
+
+    targetX = 0;
+    targetY = 0;
+
+});
+
+// Keep the loading animation visible, then redirect
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        window.location.replace("https://thegrapevine.my.canva.site/");
+
+    }, 2000); // 2-second loading screen
+
+});
+
+</script>
+
+
+</body>
+</html>
